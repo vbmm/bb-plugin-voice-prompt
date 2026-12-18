@@ -1,0 +1,55 @@
+{
+  "name": "bb-plugin-voice-prompt",
+  "version": "0.6.0",
+  "type": "module",
+  "description": "Rewrites BB voice input transcripts, and typed prompts on demand, into clear agent prompts using a hidden helper agent.",
+  "license": "MIT",
+  "author": "vbmm (https://github.com/vbmm)",
+  "homepage": "https://github.com/vbmm/bb-plugin-voice-prompt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vbmm/bb-plugin-voice-prompt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vbmm/bb-plugin-voice-prompt/issues"
+  },
+  "keywords": [
+    "bb-plugin",
+    "voice",
+    "dictation",
+    "prompt",
+    "prompt-rewriting",
+    "transcription"
+  ],
+  "engines": {
+    "bbPluginSdk": ">=0.6.329"
+  },
+  "bb": {
+    "name": "Voice Prompt",
+    "description": "Turn dictated or typed drafts into clear agent prompts, rewritten with thread and project context before you send.",
+    "branding": {
+      "icon": "./assets/icon.svg"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": []
+  },
+  "bbMarketplace": {
+    "category": "thread-content"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.329",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test lib.test.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "check": "npm run typecheck && npm test"
+  }
+}
